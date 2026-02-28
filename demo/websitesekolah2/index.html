@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SD Guru Budi - Website Sekolah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 16px;
+            background-color: #ffffff;
+            color: #0f172a;
+            margin: 0;
+            padding: 0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+        
+        /* Navigation Styles */
+        #navbar {
+            background-color: #1e40af !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+            color: #ffffff !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ffffff;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        #mobile-menu-btn {
+            color: #ffffff !important;
+        }
+        
+        #mobile-menu {
+            background-color: #1e40af !important;
+        }
+        
+        #mobile-menu a {
+            color: #ffffff !important;
+        }
+        
+        /* Hero Section */
+        .hero-pattern {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            position: relative;
+        }
+        
+        .hero-pattern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(45deg, rgba(30, 64, 175, 0.03) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(30, 64, 175, 0.03) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(30, 64, 175, 0.03) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(30, 64, 175, 0.03) 75%);
+            background-size: 40px 40px;
+            background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+        }
+        
+        .hero-icon {
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-btn-primary {
+            background-color: #1e40af !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 6px rgba(30, 64, 175, 0.3);
+        }
+        
+        .hero-btn-primary:hover {
+            background-color: #1d4ed8 !important;
+            box-shadow: 0 6px 8px rgba(30, 64, 175, 0.4);
+        }
+        
+        .hero-btn-secondary {
+            background-color: #ffffff !important;
+            color: #1e40af !important;
+            border: 2px solid #1e40af !important;
+        }
+        
+        .hero-btn-secondary:hover {
+            background-color: #1e40af !important;
+            color: #ffffff !important;
+        }
+        
+        /* Cards */
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+            background-color: #ffffff;
+            border: 1px solid #f1f5f9;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(30, 64, 175, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Sections */
+        .section-secondary {
+            background-color: #f1f5f9;
+        }
+        
+        /* Gallery */
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            background-color: #f1f5f9;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Form */
+        #registration-form {
+            background-color: #f1f5f9;
+        }
+        
+        #registration-form input,
+        #registration-form textarea {
+            border-color: #f1f5f9;
+            background-color: #ffffff;
+        }
+        
+        #registration-form input:focus,
+        #registration-form textarea:focus {
+            border-color: #1e40af;
+            outline: none;
+        }
+        
+        #submit-btn {
+            background-color: #1e40af !important;
+            color: #ffffff !important;
+        }
+        
+        #submit-btn:hover {
+            background-color: #1d4ed8 !important;
+        }
+        
+        #submit-btn:disabled {
+            background-color: #9ca3af !important;
+        }
+        
+        /* Badges */
+        .news-badge {
+            background-color: #f1f5f9;
+            color: #1e40af;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #334155 !important;
+            color: #ffffff !important;
+        }
+        
+        footer a {
+            color: #ffffff !important;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Loading Spinner */
+        .loading-spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid white;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Typography */
+        h1 { font-size: 2.25rem; font-weight: bold; }
+        h2 { font-size: 1.875rem; font-weight: bold; }
+        h3 { font-size: 1.25rem; font-weight: bold; }
+        h4 { font-size: 1.125rem; font-weight: bold; }
+        
+        #nav-school-name { font-size: 1.125rem; }
+        #nav-school-tagline { font-size: 0.75rem; }
+        #hero-subtitle { font-size: 1.25rem; }
+        
+        /* Responsive */
+        @media (min-width: 768px) {
+            h1 { font-size: 3.75rem; }
+            h2 { font-size: 2.25rem; }
+            #hero-subtitle { font-size: 1.5rem; }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="font-sans"><!-- Navigation -->
+  <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+     <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center text-2xl">
+       🏫
+      </div>
+      <div>
+       <h1 id="nav-school-name" class="font-bold text-lg">SD Guru Budi</h1>
+       <p id="nav-school-tagline" class="text-xs">Membentuk Generasi Cerdas dan Berkarakter</p>
+      </div>
+     </div>
+     <div class="hidden md:flex space-x-8"><a href="#beranda" class="nav-link font-medium">Beranda</a> <a href="#tentang" class="nav-link font-medium">Tentang</a> <a href="#akademik" class="nav-link font-medium">Akademik</a> <a href="#berita" class="nav-link font-medium">Berita</a> <a href="#galeri" class="nav-link font-medium">Galeri</a> <a href="#kontak" class="nav-link font-medium">Kontak</a>
+     </div><button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg></button>
+    </div>
+   </div><!-- Mobile Menu -->
+   <div id="mobile-menu" class="hidden md:hidden">
+    <div class="px-2 pt-2 pb-3 space-y-1"><a href="#beranda" class="block px-3 py-2 rounded-md font-medium">Beranda</a> <a href="#tentang" class="block px-3 py-2 rounded-md font-medium">Tentang</a> <a href="#akademik" class="block px-3 py-2 rounded-md font-medium">Akademik</a> <a href="#berita" class="block px-3 py-2 rounded-md font-medium">Berita</a> <a href="#galeri" class="block px-3 py-2 rounded-md font-medium">Galeri</a> <a href="#kontak" class="block px-3 py-2 rounded-md font-medium">Kontak</a>
+    </div>
+   </div>
+  </nav><!-- Hero Section -->
+  <section id="beranda" class="pt-16 min-h-full flex items-center hero-pattern relative">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+    <div class="text-center">
+     <div class="inline-flex items-center justify-center w-20 h-20 hero-icon rounded-full mb-8"><span class="text-4xl">🎓</span>
+     </div>
+     <h1 id="hero-title" class="text-4xl md:text-6xl font-bold mb-6 leading-tight">Selamat Datang di SD Guru Budi</h1>
+     <p id="hero-subtitle" class="text-xl md:text-2xl mb-12 max-w-3xl mx-auto text-gray-600 leading-relaxed">Membentuk Generasi Cerdas, Kreatif, dan Berkarakter</p>
+     <div class="flex flex-col sm:flex-row gap-4 justify-center"><a href="#pendaftaran" class="hero-btn-primary px-8 py-4 rounded-lg font-semibold transition-all duration-300">Daftar Sekarang</a> <a href="#tentang" class="hero-btn-secondary px-8 py-4 rounded-lg font-semibold transition-all duration-300">Pelajari Lebih Lanjut</a>
+     </div>
+    </div>
+   </div>
+  </section><!-- About Section -->
+  <section id="tentang" class="py-20">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 id="about-title" class="text-3xl md:text-4xl font-bold text-center mb-12">Tentang Kami</h2>
+    <div class="grid md:grid-cols-2 gap-12 mb-16">
+     <div class="card-hover p-8 rounded-xl">
+      <div class="text-4xl mb-4">
+       🎯
+      </div>
+      <h3 id="vision-title" class="text-2xl font-bold mb-4">Visi Kami</h3>
+      <p class="text-lg leading-relaxed">Menjadi sekolah dasar unggulan yang menghasilkan generasi cerdas, berkarakter, dan berwawasan global dengan tetap menjunjung tinggi nilai-nilai budaya bangsa.</p>
+     </div>
+     <div class="card-hover p-8 rounded-xl">
+      <div class="text-4xl mb-4">
+       🚀
+      </div>
+      <h3 id="mission-title" class="text-2xl font-bold mb-4">Misi Kami</h3>
+      <ul class="space-y-3 text-lg">
+       <li class="flex items-start"><span class="mr-2">✓</span> <span>Menyelenggarakan pendidikan berkualitas dengan kurikulum yang inovatif</span></li>
+       <li class="flex items-start"><span class="mr-2">✓</span> <span>Membentuk karakter siswa yang berakhlak mulia</span></li>
+       <li class="flex items-start"><span class="mr-2">✓</span> <span>Mengembangkan potensi siswa secara optimal</span></li>
+      </ul>
+     </div>
+    </div><!-- Facilities -->
+    <div class="mb-16">
+     <h3 class="text-2xl font-bold text-center mb-8">Fasilitas Sekolah</h3>
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="card-hover p-6 rounded-xl text-center">
+       <div class="text-4xl mb-3">
+        📚
+       </div>
+       <h4 class="font-semibold">Perpustakaan</h4>
+      </div>
+      <div class="card-hover p-6 rounded-xl text-center">
+       <div class="text-4xl mb-3">
+        💻
+       </div>
+       <h4 class="font-semibold">Lab Komputer</h4>
+      </div>
+      <div class="card-hover p-6 rounded-xl text-center">
+       <div class="text-4xl mb-3">
+        🔬
+       </div>
+       <h4 class="font-semibold">Lab Sains</h4>
+      </div>
+      <div class="card-hover p-6 rounded-xl text-center">
+       <div class="text-4xl mb-3">
+        ⚽
+       </div>
+       <h4 class="font-semibold">Lapangan Olahraga</h4>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Academic Section -->
+  <section id="akademik" class="py-20">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Program Akademik</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+     <div class="card-hover p-8 rounded-xl">
+      <div class="text-4xl mb-4">
+       📖
+      </div>
+      <h3 class="text-xl font-bold mb-3">Kurikulum Merdeka</h3>
+      <p class="mb-4">Menerapkan kurikulum merdeka yang berfokus pada pengembangan kompetensi dan karakter siswa.</p>
+      <ul class="space-y-2 text-sm">
+       <li>• Pembelajaran berbasis proyek</li>
+       <li>• Asesmen yang holistik</li>
+       <li>• Fleksibilitas pembelajaran</li>
+      </ul>
+     </div>
+     <div class="card-hover p-8 rounded-xl">
+      <div class="text-4xl mb-4">
+       🎨
+      </div>
+      <h3 class="text-xl font-bold mb-3">Ekstrakurikuler</h3>
+      <p class="mb-4">Berbagai kegiatan untuk mengembangkan bakat dan minat siswa.</p>
+      <ul class="space-y-2 text-sm">
+       <li>• Pramuka</li>
+       <li>• Seni &amp; Musik</li>
+       <li>• Olahraga</li>
+       <li>• Robotika</li>
+      </ul>
+     </div>
+     <div class="card-hover p-8 rounded-xl">
+      <div class="text-4xl mb-4">
+       🏆
+      </div>
+      <h3 class="text-xl font-bold mb-3">Prestasi</h3>
+      <p class="mb-4">Siswa kami telah meraih berbagai prestasi di tingkat lokal dan nasional.</p>
+      <ul class="space-y-2 text-sm">
+       <li>• Juara Olimpiade Sains</li>
+       <li>• Lomba Seni Nasional</li>
+       <li>• Kompetisi Olahraga</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </section><!-- News Section -->
+  <section id="berita" class="py-20">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Berita &amp; Pengumuman</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+     <article class="card-hover rounded-xl overflow-hidden">
+      <div class="h-48 flex items-center justify-center text-6xl">
+       📢
+      </div>
+      <div class="p-6"><span class="news-badge text-sm font-semibold px-3 py-1 rounded-full">Pengumuman</span>
+       <h3 class="text-xl font-bold mt-3 mb-2">Penerimaan Siswa Baru 2024/2025</h3>
+       <p class="text-sm mb-3">Pendaftaran siswa baru telah dibuka. Daftar sekarang dan dapatkan diskon early bird!</p><span class="text-xs">15 Januari 2024</span>
+      </div>
+     </article>
+     <article class="card-hover rounded-xl overflow-hidden">
+      <div class="h-48 flex items-center justify-center text-6xl">
+       🎉
+      </div>
+      <div class="p-6"><span class="news-badge text-sm font-semibold px-3 py-1 rounded-full">Kegiatan</span>
+       <h3 class="text-xl font-bold mt-3 mb-2">Perayaan Hari Pendidikan Nasional</h3>
+       <p class="text-sm mb-3">Sekolah mengadakan berbagai lomba dan kegiatan menarik dalam rangka Hardiknas.</p><span class="text-xs">2 Mei 2024</span>
+      </div>
+     </article>
+     <article class="card-hover rounded-xl overflow-hidden">
+      <div class="h-48 flex items-center justify-center text-6xl">
+       🏅
+      </div>
+      <div class="p-6"><span class="news-badge text-sm font-semibold px-3 py-1 rounded-full">Prestasi</span>
+       <h3 class="text-xl font-bold mt-3 mb-2">Juara Olimpiade Matematika</h3>
+       <p class="text-sm mb-3">Siswa kelas 6 meraih juara 1 dalam Olimpiade Matematika tingkat provinsi.</p><span class="text-xs">20 April 2024</span>
+      </div>
+     </article>
+    </div>
+   </div>
+  </section><!-- Gallery Section -->
+  <section id="galeri" class="py-20">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Galeri Kegiatan</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+     <div class="gallery-item aspect-square rounded-xl overflow-hidden flex items-center justify-center text-6xl">
+      📸
+     </div>
+     <div class="gallery-item aspect-square rounded-xl overflow-hidden flex items-center justify-center text-6xl">
+      🎭
+     </div>
+     <div class="gallery-item aspect-square rounded-xl overflow-hidden flex items-center justify-center text-6xl">
+      🏃
+     </div>
+     <div class="gallery-item aspect-square rounded-xl overflow-hidden flex items-center justify-center text-6xl">
+      🎪
+     </div>
+     <div class="gallery-item aspect-square rounded-xl overflow-hidden flex items-center justify-center text-6xl">
+      🎨
+     </div>
+     <div class="gallery-item aspect-square rounded-xl overflow-hidden flex items-center justify-center text-6xl">
+      🎵
+     </div>
+     <div class="gallery-item aspect-square rounded-xl overflow-hidden flex items-center justify-center text-6xl">
+      🔬
+     </div>
+     <div class="gallery-item aspect-square rounded-xl overflow-hidden flex items-center justify-center text-6xl">
+      📚
+     </div>
+    </div>
+   </div>
+  </section><!-- Registration Section -->
+  <section id="pendaftaran" class="py-20">
+   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Pendaftaran Online</h2>
+    <p class="text-center mb-12 text-lg">Daftarkan putra-putri Anda sekarang dan bergabunglah dengan keluarga besar SD Guru Budi</p>
+    <form id="registration-form" class="rounded-xl p-8">
+     <div class="mb-6"><label for="student-name" class="block font-semibold mb-2">Nama Lengkap Siswa</label> <input type="text" id="student-name" required class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:border-opacity-50 transition-colors">
+     </div>
+     <div class="mb-6"><label for="parent-name" class="block font-semibold mb-2">Nama Orang Tua/Wali</label> <input type="text" id="parent-name" required class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:border-opacity-50 transition-colors">
+     </div>
+     <div class="mb-6"><label for="email" class="block font-semibold mb-2">Email</label> <input type="email" id="email" required class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:border-opacity-50 transition-colors">
+     </div>
+     <div class="mb-6"><label for="phone" class="block font-semibold mb-2">Nomor Telepon</label> <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:border-opacity-50 transition-colors">
+     </div>
+     <div class="mb-6"><label for="message" class="block font-semibold mb-2">Pesan/Catatan (Opsional)</label> <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:border-opacity-50 transition-colors"></textarea>
+     </div><button type="submit" id="submit-btn" class="w-full py-4 rounded-lg font-bold text-lg transition-all duration-300 flex items-center justify-center"> <span id="submit-text">Kirim Pendaftaran</span> <span id="submit-loading" class="loading-spinner hidden ml-2"></span> </button>
+    </form>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="kontak" class="py-20">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 id="contact-title" class="text-3xl md:text-4xl font-bold text-center mb-12">Hubungi Kami</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+     <div class="card-hover p-8 rounded-xl text-center">
+      <div class="text-4xl mb-4">
+       📍
+      </div>
+      <h3 class="text-xl font-bold mb-3">Alamat</h3>
+      <p>Jl. Pendidikan No. 123<br>
+       Jakarta Selatan, DKI Jakarta<br>
+       12345</p>
+     </div>
+     <div class="card-hover p-8 rounded-xl text-center">
+      <div class="text-4xl mb-4">
+       📞
+      </div>
+      <h3 class="text-xl font-bold mb-3">Telepon</h3>
+      <p class="mb-2">087861782183</p>
+      <p class="text-sm">(Senin - Jumat, 08:00 - 16:00)</p>
+     </div>
+     <div class="card-hover p-8 rounded-xl text-center">
+      <div class="text-4xl mb-4">
+       ✉️
+      </div>
+      <h3 class="text-xl font-bold mb-3">Email</h3>
+      <p>info@gurubudi.id</p>
+     </div>
+    </div>
+    <div class="mt-12 rounded-xl overflow-hidden h-64 flex items-center justify-center text-6xl">
+     🗺️
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="py-12">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-8 mb-8">
+     <div>
+      <h3 class="font-bold text-lg mb-4">SD Guru Budi</h3>
+      <p class="text-sm">Membentuk generasi cerdas dan berkarakter untuk masa depan Indonesia yang lebih baik.</p>
+     </div>
+     <div>
+      <h4 class="font-bold mb-4">Menu</h4>
+      <ul class="space-y-2 text-sm">
+       <li><a href="#beranda" class="hover:underline">Beranda</a></li>
+       <li><a href="#tentang" class="hover:underline">Tentang</a></li>
+       <li><a href="#akademik" class="hover:underline">Akademik</a></li>
+       <li><a href="#berita" class="hover:underline">Berita</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-bold mb-4">Kontak</h4>
+      <ul class="space-y-2 text-sm">
+       <li>📞 087861782183</li>
+       <li>✉️ info@gurubudi.id</li>
+       <li>📍 Jakarta Selatan</li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-bold mb-4">Media Sosial</h4>
+      <div class="flex space-x-4 text-2xl"><a href="#" class="hover:opacity-75">📘</a> <a href="#" class="hover:opacity-75">📷</a> <a href="#" class="hover:opacity-75">🐦</a> <a href="#" class="hover:opacity-75">▶️</a>
+      </div>
+     </div>
+    </div>
+    <div class="border-t pt-8 text-center">
+     <p id="footer-text" class="text-sm">© 2024 SD Guru Budi. Semua Hak Dilindungi.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+        const defaultConfig = {
+            background_color: "#ffffff",
+            primary_color: "#1e40af",
+            secondary_color: "#f1f5f9",
+            text_color: "#0f172a",
+            accent_color: "#334155",
+            font_family: "system-ui",
+            font_size: 16,
+            school_name: "SD Guru Budi",
+            school_tagline: "Membentuk Generasi Cerdas dan Berkarakter",
+            hero_title: "Selamat Datang di SD Guru Budi",
+            hero_subtitle: "Membentuk Generasi Cerdas, Kreatif, dan Berkarakter",
+            about_title: "Tentang Kami",
+            vision_title: "Visi Kami",
+            mission_title: "Misi Kami",
+            contact_title: "Hubungi Kami",
+            footer_text: "© 2024 SD Guru Budi. Semua Hak Dilindungi."
+        };
+
+        let currentRecordCount = 0;
+
+        const dataHandler = {
+            onDataChanged(data) {
+                currentRecordCount = data.length;
+            }
+        };
+
+        async function onConfigChange(config) {
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseFontStack = 'system-ui, -apple-system, sans-serif';
+            const fontFamily = `${customFont}, ${baseFontStack}`;
+            const baseSize = config.font_size || defaultConfig.font_size;
+            
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const accentColor = config.accent_color || defaultConfig.accent_color;
+            
+            document.body.style.fontFamily = fontFamily;
+            document.body.style.fontSize = `${baseSize}px`;
+            document.body.style.backgroundColor = backgroundColor;
+            document.body.style.color = textColor;
+            
+            const navbar = document.getElementById('navbar');
+            navbar.style.backgroundColor = primaryColor;
+            navbar.style.color = '#ffffff';
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.style.color = '#ffffff';
+            });
+            
+            const navLinksAfter = document.querySelectorAll('.nav-link::after');
+            const style = document.createElement('style');
+            style.textContent = `.nav-link::after { background-color: #ffffff; }`;
+            document.head.appendChild(style);
+            
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            mobileMenuBtn.style.color = '#ffffff';
+            
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.style.backgroundColor = primaryColor;
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.style.color = '#ffffff';
+            });
+            
+            const heroSection = document.querySelector('#beranda');
+            heroSection.style.backgroundColor = secondaryColor;
+            
+            const heroButtons = heroSection.querySelectorAll('a');
+            heroButtons[0].style.backgroundColor = primaryColor;
+            heroButtons[0].style.color = '#ffffff';
+            heroButtons[1].style.backgroundColor = '#ffffff';
+            heroButtons[1].style.color = primaryColor;
+            heroButtons[1].style.border = `2px solid ${primaryColor}`;
+            
+            const cards = document.querySelectorAll('.card-hover');
+            cards.forEach(card => {
+                card.style.backgroundColor = '#ffffff';
+                card.style.border = `1px solid ${secondaryColor}`;
+            });
+            
+            const badges = document.querySelectorAll('article span.text-sm');
+            badges.forEach(badge => {
+                badge.style.backgroundColor = secondaryColor;
+                badge.style.color = primaryColor;
+            });
+            
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach(item => {
+                item.style.backgroundColor = secondaryColor;
+            });
+            
+            const form = document.querySelector('#registration-form');
+            form.style.backgroundColor = secondaryColor;
+            
+            const inputs = form.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.style.borderColor = secondaryColor;
+                input.style.backgroundColor = '#ffffff';
+            });
+            
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.style.backgroundColor = primaryColor;
+            submitBtn.style.color = '#ffffff';
+            
+            const footer = document.querySelector('footer');
+            footer.style.backgroundColor = accentColor;
+            footer.style.color = '#ffffff';
+            
+            const footerLinks = footer.querySelectorAll('a');
+            footerLinks.forEach(link => {
+                link.style.color = '#ffffff';
+            });
+            
+            document.getElementById('nav-school-name').textContent = config.school_name || defaultConfig.school_name;
+            document.getElementById('nav-school-tagline').textContent = config.school_tagline || defaultConfig.school_tagline;
+            document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+            document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+            document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+            document.getElementById('vision-title').textContent = config.vision_title || defaultConfig.vision_title;
+            document.getElementById('mission-title').textContent = config.mission_title || defaultConfig.mission_title;
+            document.getElementById('contact-title').textContent = config.contact_title || defaultConfig.contact_title;
+            document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+            
+            const headings = document.querySelectorAll('h1, h2');
+            headings.forEach(h => {
+                if (h.id === 'nav-school-name') {
+                    h.style.fontSize = `${baseSize * 1.125}px`;
+                } else if (h.tagName === 'H1') {
+                    h.style.fontSize = `${baseSize * 2.25}px`;
+                } else if (h.tagName === 'H2') {
+                    h.style.fontSize = `${baseSize * 1.875}px`;
+                }
+            });
+            
+            const h3Elements = document.querySelectorAll('h3');
+            h3Elements.forEach(h => {
+                h.style.fontSize = `${baseSize * 1.25}px`;
+            });
+            
+            const h4Elements = document.querySelectorAll('h4');
+            h4Elements.forEach(h => {
+                h.style.fontSize = `${baseSize * 1.125}px`;
+            });
+            
+            const paragraphs = document.querySelectorAll('p');
+            paragraphs.forEach(p => {
+                if (p.id === 'nav-school-tagline') {
+                    p.style.fontSize = `${baseSize * 0.75}px`;
+                } else if (p.id === 'hero-subtitle') {
+                    p.style.fontSize = `${baseSize * 1.25}px`;
+                } else {
+                    p.style.fontSize = `${baseSize}px`;
+                }
+            });
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_color || defaultConfig.secondary_color,
+                            set: (value) => {
+                                config.secondary_color = value;
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_color || defaultConfig.primary_color,
+                            set: (value) => {
+                                config.primary_color = value;
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.accent_color || defaultConfig.accent_color,
+                            set: (value) => {
+                                config.accent_color = value;
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => {
+                            config.font_family = value;
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => {
+                            config.font_size = value;
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["school_name", config.school_name || defaultConfig.school_name],
+                    ["school_tagline", config.school_tagline || defaultConfig.school_tagline],
+                    ["hero_title", config.hero_title || defaultConfig.hero_title],
+                    ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                    ["about_title", config.about_title || defaultConfig.about_title],
+                    ["vision_title", config.vision_title || defaultConfig.vision_title],
+                    ["mission_title", config.mission_title || defaultConfig.mission_title],
+                    ["contact_title", config.contact_title || defaultConfig.contact_title],
+                    ["footer_text", config.footer_text || defaultConfig.footer_text]
+                ])
+            });
+        }
+
+        async function initDataSdk() {
+            if (window.dataSdk) {
+                const result = await window.dataSdk.init(dataHandler);
+                if (!result.isOk) {
+                    console.error("Failed to initialize data SDK");
+                }
+            }
+        }
+
+        initDataSdk();
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.style.backgroundColor = type === 'success' ? '#10b981' : '#ef4444';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        const registrationForm = document.getElementById('registration-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitText = document.getElementById('submit-text');
+        const submitLoading = document.getElementById('submit-loading');
+
+        registrationForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (currentRecordCount >= 999) {
+                showToast('Maaf, batas maksimal 999 pendaftaran telah tercapai. Silakan hubungi sekolah langsung.', 'error');
+                return;
+            }
+            
+            submitBtn.disabled = true;
+            submitText.textContent = 'Mengirim...';
+            submitLoading.classList.remove('hidden');
+            
+            const formData = {
+                id: Date.now().toString(),
+                name: document.getElementById('student-name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                message: document.getElementById('message').value || '',
+                type: 'registration',
+                createdAt: new Date().toISOString()
+            };
+            
+            if (window.dataSdk) {
+                const result = await window.dataSdk.create(formData);
+                
+                submitBtn.disabled = false;
+                submitText.textContent = 'Kirim Pendaftaran';
+                submitLoading.classList.add('hidden');
+                
+                if (result.isOk) {
+                    showToast('Pendaftaran berhasil dikirim! Kami akan menghubungi Anda segera.', 'success');
+                    registrationForm.reset();
+                } else {
+                    showToast('Terjadi kesalahan. Silakan coba lagi atau hubungi kami langsung.', 'error');
+                }
+            }
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99893cac77239d72',t:'MTc2MjE0NTI4Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

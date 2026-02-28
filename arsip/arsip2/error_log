@@ -1,0 +1,30 @@
+[26-Oct-2025 12:16:32 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Cannot add or update a child row: a foreign key constraint fails (`aioaomjk_db_gurubudi`.`sales`, CONSTRAINT `sales_ibfk_1` FOREIGN KEY (`product_key`) REFERENCES `products` (`product_key`) ON DELETE CASCADE) in /home/aioaomjk/gurubudi.id/test/submit_checkout.php:21
+Stack trace:
+#0 /home/aioaomjk/gurubudi.id/test/submit_checkout.php(21): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home/aioaomjk/gurubudi.id/test/submit_checkout.php on line 21
+[26-Oct-2025 12:16:37 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Cannot add or update a child row: a foreign key constraint fails (`aioaomjk_db_gurubudi`.`sales`, CONSTRAINT `sales_ibfk_1` FOREIGN KEY (`product_key`) REFERENCES `products` (`product_key`) ON DELETE CASCADE) in /home/aioaomjk/gurubudi.id/test/submit_checkout.php:21
+Stack trace:
+#0 /home/aioaomjk/gurubudi.id/test/submit_checkout.php(21): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home/aioaomjk/gurubudi.id/test/submit_checkout.php on line 21
+[26-Oct-2025 12:16:41 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Cannot add or update a child row: a foreign key constraint fails (`aioaomjk_db_gurubudi`.`sales`, CONSTRAINT `sales_ibfk_1` FOREIGN KEY (`product_key`) REFERENCES `products` (`product_key`) ON DELETE CASCADE) in /home/aioaomjk/gurubudi.id/test/submit_checkout.php:21
+Stack trace:
+#0 /home/aioaomjk/gurubudi.id/test/submit_checkout.php(21): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home/aioaomjk/gurubudi.id/test/submit_checkout.php on line 21
+[26-Oct-2025 12:16:55 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Cannot add or update a child row: a foreign key constraint fails (`aioaomjk_db_gurubudi`.`sales`, CONSTRAINT `sales_ibfk_1` FOREIGN KEY (`product_key`) REFERENCES `products` (`product_key`) ON DELETE CASCADE) in /home/aioaomjk/gurubudi.id/test/submit_checkout.php:21
+Stack trace:
+#0 /home/aioaomjk/gurubudi.id/test/submit_checkout.php(21): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home/aioaomjk/gurubudi.id/test/submit_checkout.php on line 21
+[26-Oct-2025 12:29:23 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Cannot add or update a child row: a foreign key constraint fails (`aioaomjk_db_gurubudi`.`sales`, CONSTRAINT `sales_ibfk_1` FOREIGN KEY (`product_key`) REFERENCES `products` (`product_key`) ON DELETE CASCADE) in /home/aioaomjk/gurubudi.id/test/submit_checkout.php:21
+Stack trace:
+#0 /home/aioaomjk/gurubudi.id/test/submit_checkout.php(21): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home/aioaomjk/gurubudi.id/test/submit_checkout.php on line 21
+[26-Oct-2025 12:29:27 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Cannot add or update a child row: a foreign key constraint fails (`aioaomjk_db_gurubudi`.`sales`, CONSTRAINT `sales_ibfk_1` FOREIGN KEY (`product_key`) REFERENCES `products` (`product_key`) ON DELETE CASCADE) in /home/aioaomjk/gurubudi.id/test/submit_checkout.php:21
+Stack trace:
+#0 /home/aioaomjk/gurubudi.id/test/submit_checkout.php(21): mysqli_stmt->execute()
+#1 {main}
+  thrown in /home/aioaomjk/gurubudi.id/test/submit_checkout.php on line 21

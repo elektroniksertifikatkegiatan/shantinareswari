@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /db_connection.php
+Disallow: /get_products.php
+Disallow: /submit_rating.php
+Disallow: /submit_checkout.php
+Disallow: /save_message.php
+Disallow: /admin/
+
+Sitemap: https://shantinareswari.id/sitemap.xml
